@@ -32,6 +32,7 @@ export default defineConfig({
       input: {
         home: resolve(import.meta.dirname, 'index.html'),
         imagesToPdf: resolve(import.meta.dirname, 'tools/images-to-pdf.html'),
+        mergePdf: resolve(import.meta.dirname, 'tools/merge-pdf.html'),
       },
     },
   },

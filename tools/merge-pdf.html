@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Merge PDF - Polo Web Tools</title>
+  <meta name="description" content="Join several PDFs into one in your browser, without uploading them.">
+  <meta name="theme-color" content="#FFF6E9">
+  <link rel="icon" href="/icons/favicon.png">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <script src="/theme.js"></script>
+</head>
+<body>
+  <header class="bar">
+    <a class="brand" href="../"><img src="/icons/mark.png" alt="" width="32" height="31"><span>Polo Web Tools</span></a>
+    <button class="btn quiet" id="theme" type="button">Theme</button>
+  </header>
+
+  <main>
+    <h1>Merge PDF</h1>
+    <p>Add PDF files, put them in order, and join them into one.</p>
+
+    <label class="drop" id="drop">
+      <input type="file" id="files" accept="application/pdf,.pdf" multiple>
+      <strong>Choose PDFs</strong>
+      <span>or drop them here</span>
+    </label>
+
+    <p class="status" id="status" role="status"></p>
+
+    <div id="work" hidden>
+      <ol class="files" id="list"></ol>
+
+      <div class="card options">
+        <label for="name">File name<input id="name" type="text" value="merged" maxlength="80" autocomplete="off"></label>
+      </div>
+
+      <div class="actions">
+        <button class="btn" id="make" type="button">Merge PDFs</button>
+        <button class="btn quiet" id="clear" type="button">Clear all</button>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>Your files are processed on this device and never uploaded. No accounts, cookies or tracking.
+       The site is hosted on GitHub Pages, and GitHub may log visitors' IP addresses.</p>
+    <p><a href="https://play.google.com/store/apps/details?id=com.aos.polo" rel="noopener">Get Polo on Google Play</a> &middot; AlphaOmega Studio</p>
+  </footer>
+
+  <div class="toast" id="update" hidden>
+    <span>Update available</span>
+    <button class="btn" type="button">Reload</button>
+  </div>
+
+  <script type="module" src="/src/tools/merge-pdf.ts"></script>
+</body>
+</html>

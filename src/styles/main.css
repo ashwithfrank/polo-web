@@ -7,7 +7,7 @@
   --text: #3b2410;
   --muted: #6e543d;
   --primary: #f27a1a;
-  --on-primary: #fff6e9;
+  --on-primary: #3b2410;
   --link: #9a4700;
   --line: #ecd3b6;
   color-scheme: light;
@@ -91,6 +91,12 @@ a.ready:hover { background: var(--surface); }
 .tools { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
 .tools button { min-height: 40px; border: 0; border-radius: 10px; background: var(--surface); color: var(--text); font: inherit; font-size: 1.1rem; cursor: pointer; }
 .tools button:disabled { opacity: .35; cursor: default; }
+
+.files { list-style: none; padding: 0; display: grid; gap: 8px; }
+.files li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; cursor: grab; }
+.files .info { flex: 1; min-width: 160px; overflow-wrap: anywhere; }
+.files small { display: block; color: var(--muted); }
+.files .tools { grid-template-columns: repeat(3, 44px); }
 
 .options { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); margin-top: 16px; }
 .options label { display: flex; flex-direction: column; gap: 4px; font-size: .875rem; color: var(--muted); }
