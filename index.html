@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Polo Web Tools: private PDF and image tools</title>
+  <meta name="description" content="PDF and image tools that run in your browser. Files are never uploaded.">
+  <meta name="theme-color" content="#FFF6E9">
+  <link rel="icon" href="/icons/favicon.png">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <script src="/theme.js"></script>
+</head>
+<body>
+  <header class="bar">
+    <a class="brand" href="./"><img src="/icons/mark.png" alt="" width="32" height="31"><span>Polo Web Tools</span></a>
+    <button class="btn quiet" id="theme" type="button">Theme</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Small tools. Your files stay with you.</h1>
+      <p>PDF and image tools that run in your browser and keep working offline.</p>
+    </section>
+
+    <ul class="grid">
+      <li><a class="card ready" href="tools/images-to-pdf.html"><h2>Images to PDF</h2><p>Turn photos and scans into one PDF.</p><span class="chip">Open</span></a></li>
+      <li class="card soon"><h2>Merge PDF</h2><p>Join several PDFs into one.</p><span class="chip">Coming soon</span></li>
+      <li class="card soon"><h2>Organise PDF</h2><p>Extract, delete, rotate and reorder pages.</p><span class="chip">Coming soon</span></li>
+      <li class="card soon"><h2>Image converter</h2><p>Compress, resize and convert JPG, PNG and WebP.</p><span class="chip">Coming soon</span></li>
+      <li class="card soon"><h2>PDF to Images</h2><p>Save pages as pictures.</p><span class="chip">Coming soon</span></li>
+    </ul>
+
+    <section class="card app">
+      <img src="/icons/icon-192.png" alt="" width="64" height="64">
+      <div>
+        <h2>Polo: File Manager &amp; Tools</h2>
+        <p>Manage files and use many more tools on your Android phone.</p>
+      </div>
+      <a class="btn" href="https://play.google.com/store/apps/details?id=com.aos.polo" rel="noopener">Get it on Google Play</a>
+    </section>
+  </main>
+
+  <footer>
+    <p>Your files are processed on this device and never uploaded. No accounts, cookies or tracking.
+       The site is hosted on GitHub Pages, and GitHub may log visitors' IP addresses.</p>
+    <p><a href="https://play.google.com/store/apps/details?id=com.aos.polo" rel="noopener">Get Polo on Google Play</a> &middot; AlphaOmega Studio</p>
+  </footer>
+
+  <div class="toast" id="update" hidden>
+    <span>Update available</span>
+    <button class="btn" type="button">Reload</button>
+  </div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
