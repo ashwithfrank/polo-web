@@ -16,7 +16,7 @@ const csp: Plugin = {
       attrs: {
         'http-equiv': 'Content-Security-Policy',
         content:
-          "default-src 'self'; img-src 'self' blob: data:; connect-src 'self'; " +
+          "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' blob: data:; connect-src 'self'; " +
           "object-src 'none'; base-uri 'self'; form-action 'none'",
       },
       injectTo: 'head-prepend',
@@ -33,6 +33,7 @@ export default defineConfig({
         home: resolve(import.meta.dirname, 'index.html'),
         imagesToPdf: resolve(import.meta.dirname, 'tools/images-to-pdf.html'),
         mergePdf: resolve(import.meta.dirname, 'tools/merge-pdf.html'),
+        organisePdf: resolve(import.meta.dirname, 'tools/organise-pdf.html'),
       },
     },
   },
@@ -55,7 +56,17 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{html,js,css,png,webmanifest}'],
+        globPatterns: ['**/*.{html,js,mjs,css,png,webmanifest,wasm,ttf,pfb}'],
+        // Link preview images are only for WhatsApp and the like.
+        globIgnores: ['og/**', 'pdfjs/wasm/quickjs*'],
+        // Character maps (mostly Asian text) are saved the first time they are needed.
+        runtimeCaching: [
+          {
+            urlPattern: ({ url }) => url.pathname.includes('/pdfjs/cmaps/'),
+            handler: 'CacheFirst',
+            options: { cacheName: 'pdfjs-cmaps' },
+          },
+        ],
         navigateFallback: null,
         clientsClaim: true, // offline works from the first visit, without a reload
       },

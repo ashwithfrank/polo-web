@@ -85,8 +85,9 @@ a.ready:hover { background: var(--surface); }
 
 .thumbs { list-style: none; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
 .thumbs li { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 8px; min-width: 0; cursor: grab; }
-.frame { aspect-ratio: 1; display: grid; place-items: center; overflow: hidden; border-radius: 8px; background: var(--surface); }
-.frame img { max-width: 100%; max-height: 100%; width: 100%; height: 100%; object-fit: contain; }
+.frame { position: relative; aspect-ratio: 1; overflow: hidden; border-radius: 8px; background: var(--surface); }
+/* A square box with the whole picture inside, however tall or wide it is. */
+.frame img { position: absolute; top: 6px; left: 6px; width: calc(100% - 12px); height: calc(100% - 12px); object-fit: contain; }
 .label { font-size: .8rem; margin: 6px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tools { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
 .tools button { min-height: 40px; border: 0; border-radius: 10px; background: var(--surface); color: var(--text); font: inherit; font-size: 1.1rem; cursor: pointer; }
@@ -97,6 +98,11 @@ a.ready:hover { background: var(--surface); }
 .files .info { flex: 1; min-width: 160px; overflow-wrap: anywhere; }
 .files small { display: block; color: var(--muted); }
 .files .tools { grid-template-columns: repeat(3, 44px); }
+
+.pages li.selected { border-color: var(--primary); background: var(--container); }
+.pages .frame { cursor: pointer; }
+.pages .label { display: flex; align-items: center; gap: 8px; }
+.pages input { width: 20px; height: 20px; accent-color: var(--primary); }
 
 .options { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); margin-top: 16px; }
 .options label { display: flex; flex-direction: column; gap: 4px; font-size: .875rem; color: var(--muted); }
