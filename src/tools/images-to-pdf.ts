@@ -1,6 +1,7 @@
 import '../ui/shell';
 import { fileDrop } from '../ui/file-drop';
-import { download, safeName } from '../lib/download';
+import { deliver, safeName } from '../lib/download';
+import { useDefault } from '../lib/settings';
 import type { PageOptions } from '../lib/pdf';
 
 interface Item {
@@ -140,8 +141,7 @@ make.addEventListener('click', async () => {
       (done) => (status.textContent = `Adding page ${done} of ${items.length}…`),
     );
     const name = `${safeName($<HTMLInputElement>('name').value, 'images')}.pdf`;
-    download(data, name, 'application/pdf');
-    status.textContent = `Saved ${name} to your downloads.`;
+    deliver(status, data, name, 'application/pdf');
   } catch (error) {
     status.textContent = error instanceof Error ? error.message : 'Something went wrong.';
   } finally {
@@ -150,6 +150,8 @@ make.addEventListener('click', async () => {
   }
 });
 
+useDefault('size', 'page-size');
+useDefault('margin', 'margin');
 size.addEventListener('change', () => (orientation.disabled = size.value === 'fit'));
 // Browsers can restore the old choice after "back", so match it on load.
 orientation.disabled = size.value === 'fit';

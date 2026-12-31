@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <title>Image converter - Polo Web Tools</title>
+  <meta name="description" content="Compress, resize and convert JPG, PNG and WebP pictures in your browser, without uploading them.">
+</head>
+<body>
+  <main>
+    <h1>Image converter</h1>
+    <p>Make pictures smaller, resize them or change their format.</p>
+
+    <label class="drop" id="drop">
+      <input type="file" id="files" accept="image/*" multiple>
+      <strong>Choose images</strong>
+      <span>or drop or paste them here</span>
+    </label>
+
+    <p class="status" id="status" role="status"></p>
+
+    <div id="work" hidden>
+      <ol class="files" id="list"></ol>
+
+      <div class="card options">
+        <label for="format">Format<select id="format"><option value="same">Same as original</option><option value="jpg">JPG</option><option value="png">PNG</option><option value="webp">WebP</option></select></label>
+        <label for="quality"><span>Quality: <output id="quality-value">80</output></span><input id="quality" type="range" min="30" max="100" step="5" value="80"></label>
+        <label for="max">Longest side<select id="max"><option value="0">Keep size</option><option value="3000">3000 px</option><option value="2048">2048 px</option><option value="1280">1280 px</option><option value="800">800 px</option></select></label>
+      </div>
+      <p class="hint">Quality applies to JPG and WebP. New copies do not keep camera details such as location.</p>
+
+      <div class="actions">
+        <button class="btn" id="make" type="button">Convert</button>
+        <button class="btn quiet" id="zip" type="button" hidden>Download all as ZIP</button>
+        <button class="btn quiet" id="clear" type="button">Clear all</button>
+      </div>
+    </div>
+  </main>
+  <script type="module" src="/src/tools/image-converter.ts"></script>
+</body>
+</html>

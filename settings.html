@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <title>Settings - Polo Web Tools</title>
+  <meta name="description" content="Theme, colours and default options for Polo Web Tools.">
+</head>
+<body>
+  <main>
+    <h1>Settings</h1>
+
+    <section class="card">
+      <h2>Appearance</h2>
+      <div class="options">
+        <label for="theme-mode">Theme<select id="theme-mode"><option value="system">Same as device</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+        <label class="check"><input type="checkbox" id="oled">True black in dark theme</label>
+      </div>
+      <fieldset class="swatches"><legend>Accent colour</legend><label class="swatch" data-swatch="orange"><input type="radio" name="accent" value="orange"><span></span>Orange</label><label class="swatch" data-swatch="blue"><input type="radio" name="accent" value="blue"><span></span>Blue</label><label class="swatch" data-swatch="green"><input type="radio" name="accent" value="green"><span></span>Green</label><label class="swatch" data-swatch="purple"><input type="radio" name="accent" value="purple"><span></span>Purple</label><label class="swatch" data-swatch="red"><input type="radio" name="accent" value="red"><span></span>Red</label><label class="swatch" data-swatch="pink"><input type="radio" name="accent" value="pink"><span></span>Pink</label><label class="swatch" data-swatch="yellow"><input type="radio" name="accent" value="yellow"><span></span>Yellow</label></fieldset>
+    </section>
+
+    <section class="card">
+      <h2>Default options</h2>
+      <div class="options">
+        <label for="page-size">PDF page size<select id="page-size"><option value="a4">A4</option><option value="letter">Letter</option><option value="fit">Same as image</option></select></label>
+        <label for="margin">PDF margin<select id="margin"><option value="0">None</option><option value="18">Small</option><option value="36">Large</option></select></label>
+        <label for="format">Image format<select id="format"><option value="same">Same as original</option><option value="jpg">JPG</option><option value="png">PNG</option><option value="webp">WebP</option></select></label>
+        <label for="quality">Image quality<select id="quality"><option value="100">Best (100)</option><option value="90">High (90)</option><option value="80">Balanced (80)</option><option value="60">Small file (60)</option></select></label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>App and storage</h2>
+      <p id="offline">Checking offline copy…</p>
+      <div class="actions">
+        <button class="btn" type="button" data-install hidden>Install app</button>
+        <button class="btn quiet" type="button" id="check">Check for update</button>
+        <button class="btn quiet" type="button" id="reset">Reset settings</button>
+        <button class="btn quiet" type="button" id="wipe">Remove offline copy</button>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="/src/settings-page.ts"></script>
+</body>
+</html>

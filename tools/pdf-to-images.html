@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <title>PDF to Images - Polo Web Tools</title>
+  <meta name="description" content="Save PDF pages as JPG or PNG pictures in your browser, without uploading the file.">
+</head>
+<body>
+  <main>
+    <h1>PDF to Images</h1>
+    <p>Save every page, or only some, as pictures.</p>
+
+    <label class="drop" id="drop">
+      <input type="file" id="files" accept="application/pdf,.pdf">
+      <strong>Choose a PDF</strong>
+      <span>or drop it here</span>
+    </label>
+
+    <p class="status" id="status" role="status"></p>
+
+    <div id="work" hidden>
+      <div class="card options">
+        <label for="format">Format<select id="format"><option value="jpg">JPG</option><option value="png">PNG</option></select></label>
+        <label for="dpi">Sharpness<select id="dpi"><option value="96">Screen (96 dpi)</option><option value="150" selected>Good (150 dpi)</option><option value="300">Print (300 dpi)</option></select></label>
+        <label for="pages">Pages<input id="pages" type="text" placeholder="All, or 1-3, 5" autocomplete="off" inputmode="text"></label>
+      </div>
+
+      <div class="actions">
+        <button class="btn" id="make" type="button">Save as images</button>
+      </div>
+    </div>
+  </main>
+  <script type="module" src="/src/tools/pdf-to-images.ts"></script>
+</body>
+</html>

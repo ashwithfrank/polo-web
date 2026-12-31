@@ -1,34 +1,61 @@
-// Shared by every page: styles, theme toggle and offline support.
+// Shared by every page: styles, menu, theme, share, install and offline support.
 import '../styles/main.css';
 import { registerSW } from 'virtual:pwa-register';
+import { applyTheme, setSetting } from '../lib/settings';
+import { toast } from './toast';
 
-const root = document.documentElement;
-const toggle = document.querySelector<HTMLButtonElement>('#theme')!;
+applyTheme();
 
-function showTheme() {
-  const dark = root.dataset.theme === 'dark';
-  toggle.textContent = dark ? 'Light' : 'Dark';
-  toggle.setAttribute('aria-label', `Switch to ${dark ? 'light' : 'dark'} theme`);
-  document
-    .querySelector('meta[name="theme-color"]')!
-    .setAttribute('content', dark ? '#1C1612' : '#FFF6E9');
-}
+document.getElementById('theme')!.addEventListener('click', () => {
+  setSetting('theme', document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+});
 
-toggle.addEventListener('click', () => {
-  root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+const menu = document.getElementById('menu') as HTMLDialogElement;
+document.querySelectorAll('[data-menu]').forEach((b) => b.addEventListener('click', () => menu.showModal()));
+menu.addEventListener('click', (e) => {
+  const target = e.target as HTMLElement;
+  // A click on the dimmed area outside the panel has the dialog itself as target.
+  if (target === menu || target.closest('a, button')) menu.close();
+});
+
+async function share() {
+  const url = new URL(import.meta.env.BASE_URL, location.origin).href;
   try {
-    localStorage.setItem('polo-theme', root.dataset.theme);
-  } catch {
-    // Storage can be blocked. The toggle still works for this visit.
+    if (navigator.share) {
+      await navigator.share({
+        title: 'Polo Web Tools',
+        text: 'Free PDF and image tools that run in your browser. Nothing is uploaded.',
+        url,
+      });
+    } else {
+      await navigator.clipboard.writeText(url);
+      toast('Link copied');
+    }
+  } catch (error) {
+    if ((error as Error).name !== 'AbortError') toast(`Copy this link: ${url}`);
   }
-  showTheme();
-});
-showTheme();
+}
+document.querySelectorAll('[data-share]').forEach((b) => b.addEventListener('click', () => void share()));
 
-const toast = document.querySelector<HTMLElement>('#update')!;
-const update = registerSW({
-  onNeedRefresh() {
-    toast.hidden = false;
-  },
+// Chrome and Edge tell us when the site can be installed like an app.
+interface InstallEvent extends Event {
+  prompt(): Promise<void>;
+}
+let install: InstallEvent | null = null;
+const installButtons = document.querySelectorAll<HTMLElement>('[data-install]');
+addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  install = e as InstallEvent;
+  installButtons.forEach((b) => (b.hidden = false));
 });
-toast.querySelector('button')!.addEventListener('click', () => void update(true));
+installButtons.forEach((b) =>
+  b.addEventListener('click', async () => {
+    await install?.prompt();
+    install = null;
+    installButtons.forEach((other) => (other.hidden = true));
+  }),
+);
+
+const update = registerSW({
+  onNeedRefresh: () => toast('Update available', () => void update(true)),
+});

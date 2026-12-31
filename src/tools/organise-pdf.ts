@@ -1,6 +1,6 @@
 import '../ui/shell';
 import { fileDrop } from '../ui/file-drop';
-import { download, safeName } from '../lib/download';
+import { deliver, safeName } from '../lib/download';
 import type { Source } from '../lib/merge';
 import type { PageChoice } from '../lib/organise';
 
@@ -196,8 +196,7 @@ async function save(chosen: Page[]) {
     const { buildPdf } = await import('../lib/organise');
     const data = await buildPdf(source.doc, chosen);
     const name = `${safeName($<HTMLInputElement>('name').value, 'document')}.pdf`;
-    download(data, name, 'application/pdf');
-    status.textContent = `Saved ${name} to your downloads.`;
+    deliver(status, data, name, 'application/pdf');
   } catch {
     status.textContent = 'Could not save this PDF. The file may be damaged.';
   } finally {

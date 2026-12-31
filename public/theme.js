@@ -1,9 +1,14 @@
-// Runs before the page paints, so there is no light flash in dark mode.
+// Runs before the page paints, so saved colours never flash in late.
 (function () {
-  var theme;
-  try { theme = localStorage.getItem('polo-theme'); } catch (e) {}
-  if (theme !== 'light' && theme !== 'dark') {
-    theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  var root = document.documentElement;
+  function read(key) {
+    try { return localStorage.getItem(key); } catch (e) { return null; }
   }
-  document.documentElement.dataset.theme = theme;
+  var mode = read('polo-theme');
+  if (mode !== 'light' && mode !== 'dark') {
+    mode = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+  root.dataset.theme = mode;
+  root.dataset.accent = read('polo-accent') || 'orange';
+  root.dataset.oled = read('polo-oled') || 'off';
 })();

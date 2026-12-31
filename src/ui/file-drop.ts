@@ -1,4 +1,4 @@
-/** Wires a file input and its drop area to one callback. */
+/** Wires a file input, its drop area and pasting to one callback. */
 export function fileDrop(area: HTMLElement, input: HTMLInputElement, onFiles: (files: File[]) => void) {
   input.addEventListener('change', () => {
     onFiles([...(input.files ?? [])]);
@@ -21,5 +21,9 @@ export function fileDrop(area: HTMLElement, input: HTMLInputElement, onFiles: (f
     e.preventDefault();
     area.classList.remove('over');
     onFiles([...e.dataTransfer!.files]);
+  });
+  addEventListener('paste', (e) => {
+    const files = [...(e.clipboardData?.files ?? [])];
+    if (files.length) onFiles(files);
   });
 }

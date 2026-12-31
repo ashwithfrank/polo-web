@@ -1,6 +1,6 @@
 import '../ui/shell';
 import { fileDrop } from '../ui/file-drop';
-import { download, safeName } from '../lib/download';
+import { deliver, fileSize, safeName } from '../lib/download';
 import type { Source } from '../lib/merge';
 
 interface Item extends Source {
@@ -20,10 +20,6 @@ let busy = false;
 let dragged: Item | null = null;
 
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
-const fileSize = (bytes: number) =>
-  bytes < 1024 * 1024
-    ? `${Math.max(1, Math.round(bytes / 1024))} KB`
-    : `${(bytes / 1024 / 1024).toFixed(1)} MB`;
 
 async function add(files: File[]) {
   if (busy || files.length === 0) return;
@@ -127,8 +123,7 @@ make.addEventListener('click', async () => {
       (done) => (status.textContent = `Adding file ${done} of ${items.length}…`),
     );
     const name = `${safeName($<HTMLInputElement>('name').value, 'merged')}.pdf`;
-    download(data, name, 'application/pdf');
-    status.textContent = `Saved ${name} to your downloads.`;
+    deliver(status, data, name, 'application/pdf');
   } catch {
     status.textContent = 'Could not merge these files. One of them may be damaged.';
   } finally {
